@@ -14,16 +14,24 @@
   try{
    const keyBytes=Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
    const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt'])
-   const response=await fetch('town.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
-   if(!response.ok)throw Error()
-   const bytes=new Uint8Array(await response.arrayBuffer())
-   if(bytes.length!==5564268)throw Error()
-   error=invalid
-   const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.subarray(12))
+   async function unpack(name){
+    const response=await fetch(name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
+    if(!response.ok)throw Error()
+    const bytes=new Uint8Array(await response.arrayBuffer())
+    if(bytes.length<28)throw Error()
+    if(name==='town-voice')error=invalid
+    const additionalData=new TextEncoder().encode(name)
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData},key,bytes.subarray(12))
+   }
+   const compressed=await unpack('town-voice')
    error='載入失敗，請用新版瀏覽器重新開啟。'
    const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
    const game=await new Response(stream).text()
    document.open()
+   window.loadTrialVoice=async id=>{
+    if(!/^[a-f0-9]{16}$/.test(id))throw Error()
+    return new Uint8Array(await unpack('voice/'+id))
+   }
    document.write(game)
    document.close()
   }catch{
