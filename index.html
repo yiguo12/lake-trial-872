@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#103e39">
+<title>Shift Town｜英語冒險小鎮</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#103e39;color:#113e39;font:1rem/1.6 system-ui,sans-serif;padding:20px}
+main{width:min(100%,430px);border-radius:24px;overflow:hidden;background:#fffdf6;box-shadow:0 20px 70px #092c2ba8}
+svg{display:block;width:100%;height:auto}
+section{padding:22px clamp(20px,6vw,36px) 28px}
+h1{font:900 clamp(2.25rem,10vw,3rem)/1.1 system-ui,sans-serif;letter-spacing:-.06em;margin:0}
+p{margin:.35rem 0 1.4rem;color:#41645e}label{display:block;font-weight:bold}
+input,button{display:block;width:100%;font:inherit;border-radius:12px;padding:12px 14px;margin-top:8px}
+input{border:1px solid #91aba7;background:white;min-width:0}button{border:0;background:#ffbd48;color:#153f3b;font-weight:800;margin-top:14px;cursor:pointer}
+button:hover{background:#ffcf79}button:disabled{opacity:.6} :focus-visible{outline:3px solid #157571;outline-offset:2px}
+#msg{margin:14px 0 0;font-size:.94rem}#msg:empty{display:none}#msg.error{color:#94331d}
+</style>
+</head>
+<body>
+<main>
+<svg aria-hidden="true" viewBox="0 0 460 160" xmlns="http://www.w3.org/2000/svg">
+ <defs><g id="fir"><path fill="#234d44" d="M-3 0V-15H3V0Z"/><path fill="currentColor" d="M0-97L-17-56H-11L-26-33H-17L-31-9H31L17-33H26L11-56H17Z"/><path fill="#093b38" opacity=".23" d="M0-97V-9H31L17-33H26L11-56H17Z"/></g></defs>
+ <path fill="#96dbdf" d="M0 0H460V160H0Z"/>
+ <circle cx="310" cy="62" r="40" fill="#fff1a5"/>
+ <path d="M0 95L97 35L159 87L223 20L314 98L381 44L460 87V160H0Z" fill="#6aadad"/>
+ <path d="M179 66L223 20L261 53L229 44L217 54L205 49Z" fill="#fffdf6"/>
+ <path d="M0 75L163 117L258 83L340 103L460 58V160H0Z" fill="#347e71"/>
+ <path d="M0 111H460V160H0Z" fill="#61bab9"/>
+ <path stroke="#c4ebce" stroke-width="3" d="M158 121h94m-42 10h78m10-9h35m-176 14h30"/>
+ <path fill="#226354" d="M0 97L202 142L460 124V160H0Z"/>
+ <use href="#fir" transform="translate(92 145) scale(.9)" color="#16806a"/>
+ <use href="#fir" transform="translate(16 156) scale(1.4)" color="#125044"/>
+ <use href="#fir" transform="translate(54 164)" color="#153f3d"/>
+ <use href="#fir" transform="translate(417 148) scale(1.2)" color="#125044"/>
+ <use href="#fir" transform="translate(456 162)" color="#183f3c"/>
+ <path fill="#d7824c" d="M291 149V102L332 76L375 102V149Z"/>
+ <path fill="#a45233" d="M375 149V102H402V149Z"/>
+ <path fill="#833927" d="M281 107L332 70H363L413 107H376L332 80L288 111Z"/>
+ <path stroke="#fff1bb" stroke-width="6" fill="none" d="M281 107L332 71L383 107"/>
+ <path fill="#184a44" d="M322 149V114H341V149Z"/>
+ <path stroke="#ffe096" stroke-width="14" d="M299 121h14m36 0h14m17 0h14"/>
+ <path d="M0 145L159 135L264 151L460 141V160H0Z" fill="#103e39"/>
+</svg>
+<section>
+<h1>Shift Town</h1><p>英語冒險小鎮　·　好友試玩版</p>
+<form id="access">
+<label for="key">試玩碼</label>
+<input id="key" type="password" placeholder="貼上完整邀請連結或試玩碼" autocomplete="off" spellcheck="false" required>
+<button>進入小鎮</button>
+</form>
+<p id="msg" role="status" aria-live="polite">收到邀請連結？直接點開就能玩。</p>
+</section>
+</main>
+<script src="invite.js"></script>
+</body></html>
