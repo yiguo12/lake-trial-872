@@ -15,7 +15,7 @@
    const keyBytes=Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
    const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt'])
    async function unpack(name){
-    const response=await fetch(name+'.bin'+(name==='town-voice'?'?v=3':''),{credentials:'omit',referrerPolicy:'no-referrer'})
+    const response=await fetch(name+'.bin'+(name==='town-voice'?'?v=4':''),{credentials:'omit',referrerPolicy:'no-referrer'})
     if(!response.ok)throw Error()
     const bytes=new Uint8Array(await response.arrayBuffer())
     if(bytes.length<28)throw Error()
